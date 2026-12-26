@@ -1,0 +1,565 @@
+tableId,pageNumbers,strategy,rowIndex,isHeaderRow,columnIndex,cell
+table-1,1,ruled,0,True,0,Employer identification number
+table-1,1,ruled,0,True,1,
+table-1,1,ruled,1,False,0,
+table-1,1,ruled,1,False,1,–
+table-2,1;2,borderless,0,True,0,Sign Signature of
+table-2,1;2,borderless,0,True,1,
+table-2,1;2,borderless,1,False,0,Here U.S. person
+table-2,1;2,borderless,1,False,1,Date
+table-2,1;2,borderless,2,False,0,General Instructions
+table-2,1;2,borderless,2,False,1,New line 3b has been added to this form. A flow-through entity is
+table-2,1;2,borderless,3,False,0,
+table-2,1;2,borderless,3,False,1,required to complete this line to indicate that it has direct or indirect
+table-2,1;2,borderless,4,False,0,Section references are to the Internal Revenue Code unless otherwise
+table-2,1;2,borderless,4,False,1,"foreign partners, owners, or beneficiaries when it provides the Form W-9"
+table-2,1;2,borderless,5,False,0,noted.
+table-2,1;2,borderless,5,False,1,to another flow-through entity in which it has an ownership interest. This
+table-2,1;2,borderless,6,False,0,Future developments . For the latest information about developments
+table-2,1;2,borderless,6,False,1,change is intended to provide a flow-through entity with information
+table-2,1;2,borderless,7,False,0,"related to Form W-9 and its instructions, such as legislation enacted"
+table-2,1;2,borderless,7,False,1,"regarding the status of its indirect foreign partners, owners, or"
+table-2,1;2,borderless,8,False,0,"after they were published, go to www.irs.gov/FormW9 ."
+table-2,1;2,borderless,8,False,1,"beneficiaries, so that it can satisfy any applicable reporting"
+table-2,1;2,borderless,9,False,0,
+table-2,1;2,borderless,9,False,1,"requirements. For example, a partnership that has any indirect foreign"
+table-2,1;2,borderless,10,False,0,What’s New
+table-2,1;2,borderless,10,False,1,partners may be required to complete Schedules K-2 and K-3. See the
+table-2,1;2,borderless,11,False,0,
+table-2,1;2,borderless,11,False,1,Partnership Instructions for Schedules K-2 and K-3 (Form 1065).
+table-2,1;2,borderless,12,False,0,Line 3a has been modified to clarify how a disregarded entity completes
+table-2,1;2,borderless,12,False,1,
+table-2,1;2,borderless,13,False,0,this line. An LLC that is a disregarded entity should check the
+table-2,1;2,borderless,13,False,1,Purpose of Form
+table-2,1;2,borderless,14,False,0,"appropriate box for the tax classification of its owner. Otherwise, it"
+table-2,1;2,borderless,14,False,1,
+table-2,1;2,borderless,15,False,0,should check the “LLC” box and enter its appropriate tax classification.
+table-2,1;2,borderless,15,False,1,An individual or entity (Form W-9 requester) who is required to file an
+table-2,1;2,borderless,16,False,0,
+table-2,1;2,borderless,16,False,1,information return with the IRS is giving you this form because they
+table-2,1;2,borderless,17,False,0,Cat. No. 10231X
+table-2,1;2,borderless,17,False,1,Form W-9 (Rev. 3-2024)
+table-2,1;2,borderless,18,False,0,Form W-9 (Rev. 3-2024)
+table-2,1;2,borderless,18,False,1,Page 2
+table-2,1;2,borderless,19,False,0,"must obtain your correct taxpayer identification number (TIN), which"
+table-2,1;2,borderless,19,False,1,Foreign person. If you are a foreign person or the U.S. branch of a
+table-2,1;2,borderless,20,False,0,"may be your social security number (SSN), individual taxpayer"
+table-2,1;2,borderless,20,False,1,foreign bank that has elected to be treated as a U.S. person (under
+table-2,1;2,borderless,21,False,0,"identification number (ITIN), adoption taxpayer identification number"
+table-2,1;2,borderless,21,False,1,Regulations section 1.1441-1(b)(2)(iv) or other applicable section for
+table-2,1;2,borderless,22,False,0,"(ATIN), or employer identification number (EIN), to report on an"
+table-2,1;2,borderless,22,False,1,"chapter 3 or 4 purposes), do not use Form W-9. Instead, use the"
+table-2,1;2,borderless,23,False,0,"information return the amount paid to you, or other amount reportable"
+table-2,1;2,borderless,23,False,1,appropriate Form W-8 or Form 8233 (see Pub. 515). If you are a
+table-2,1;2,borderless,24,False,0,"on an information return. Examples of information returns include, but"
+table-2,1;2,borderless,24,False,1,"qualified foreign pension fund under Regulations section 1.897(l)-1(d), or"
+table-2,1;2,borderless,25,False,0,"are not limited to, the following."
+table-2,1;2,borderless,25,False,1,"a partnership that is wholly owned by qualified foreign pension funds,"
+table-2,1;2,borderless,26,False,0,• Form 1099-INT (interest earned or paid).
+table-2,1;2,borderless,26,False,1,that is treated as a non-foreign person for purposes of section 1445
+table-2,1;2,borderless,27,False,0,
+table-2,1;2,borderless,27,False,1,"withholding, do not use Form W-9. Instead, use Form W-8EXP (or other"
+table-2,1;2,borderless,28,False,0,"• Form 1099-DIV (dividends, including those from stocks or mutual"
+table-2,1;2,borderless,28,False,1,certification of non-foreign status).
+table-2,1;2,borderless,29,False,0,funds).
+table-2,1;2,borderless,29,False,1,
+table-2,1;2,borderless,30,False,0,
+table-2,1;2,borderless,30,False,1,"Nonresident alien who becomes a resident alien. Generally, only a"
+table-2,1;2,borderless,31,False,0,"• Form 1099-MISC (various types of income, prizes, awards, or gross"
+table-2,1;2,borderless,31,False,1,nonresident alien individual may use the terms of a tax treaty to reduce
+table-2,1;2,borderless,32,False,0,proceeds).
+table-2,1;2,borderless,32,False,1,"or eliminate U.S. tax on certain types of income. However, most tax"
+table-2,1;2,borderless,33,False,0,• Form 1099-NEC (nonemployee compensation).
+table-2,1;2,borderless,33,False,1,treaties contain a provision known as a saving clause. Exceptions
+table-2,1;2,borderless,34,False,0,• Form 1099-B (stock or mutual fund sales and certain other
+table-2,1;2,borderless,34,False,1,specified in the saving clause may permit an exemption from tax to
+table-2,1;2,borderless,35,False,0,transactions by brokers).
+table-2,1;2,borderless,35,False,1,continue for certain types of income even after the payee has otherwise
+table-2,1;2,borderless,36,False,0,
+table-2,1;2,borderless,36,False,1,become a U.S. resident alien for tax purposes.
+table-2,1;2,borderless,37,False,0,• Form 1099-S (proceeds from real estate transactions).
+table-2,1;2,borderless,37,False,1,
+table-2,1;2,borderless,38,False,0,
+table-2,1;2,borderless,38,False,1,If you are a U.S. resident alien who is relying on an exception
+table-2,1;2,borderless,39,False,0,• Form 1099-K (merchant card and third-party network transactions).
+table-2,1;2,borderless,39,False,1,contained in the saving clause of a tax treaty to claim an exemption
+table-2,1;2,borderless,40,False,0,"• Form 1098 (home mortgage interest), 1098-E (student loan interest),"
+table-2,1;2,borderless,40,False,1,"from U.S. tax on certain types of income, you must attach a statement"
+table-2,1;2,borderless,41,False,0,and 1098-T (tuition).
+table-2,1;2,borderless,41,False,1,to Form W-9 that specifies the following five items.
+table-2,1;2,borderless,42,False,0,• Form 1099-C (canceled debt).
+table-2,1;2,borderless,42,False,1,"1. The treaty country. Generally, this must be the same treaty under"
+table-2,1;2,borderless,43,False,0,• Form 1099-A (acquisition or abandonment of secured property).
+table-2,1;2,borderless,43,False,1,which you claimed exemption from tax as a nonresident alien.
+table-2,1;2,borderless,44,False,0,Use Form W-9 only if you are a U.S. person (including a resident
+table-2,1;2,borderless,44,False,1,2. The treaty article addressing the income.
+table-2,1;2,borderless,45,False,0,"alien), to provide your correct TIN."
+table-2,1;2,borderless,45,False,1,3. The article number (or location) in the tax treaty that contains the
+table-2,1;2,borderless,46,False,0,"Caution: If you don’t return Form W-9 to the requester with a TIN, you"
+table-2,1;2,borderless,46,False,1,saving clause and its exceptions.
+table-2,1;2,borderless,47,False,0,might be subject to backup withholding. See What is backup
+table-2,1;2,borderless,47,False,1,4. The type and amount of income that qualifies for the exemption
+table-2,1;2,borderless,48,False,0,"withholding , later."
+table-2,1;2,borderless,48,False,1,from tax.
+table-2,1;2,borderless,49,False,0,"By signing the filled-out form , you:"
+table-2,1;2,borderless,49,False,1,5. Sufficient facts to justify the exemption from tax under the terms of
+table-2,1;2,borderless,50,False,0,1. Certify that the TIN you are giving is correct (or you are waiting for a
+table-2,1;2,borderless,50,False,1,the treaty article.
+table-2,1;2,borderless,51,False,0,number to be issued);
+table-2,1;2,borderless,51,False,1,Example. Article 20 of the U.S.-China income tax treaty allows an
+table-2,1;2,borderless,52,False,0,2. Certify that you are not subject to backup withholding; or
+table-2,1;2,borderless,52,False,1,exemption from tax for scholarship income received by a Chinese
+table-2,1;2,borderless,53,False,0,
+table-2,1;2,borderless,53,False,1,"student temporarily present in the United States. Under U.S. law, this"
+table-2,1;2,borderless,54,False,0,3. Claim exemption from backup withholding if you are a U.S. exempt
+table-2,1;2,borderless,54,False,1,student will become a resident alien for tax purposes if their stay in the
+table-2,1;2,borderless,55,False,0,payee; and
+table-2,1;2,borderless,55,False,1,"United States exceeds 5 calendar years. However, paragraph 2 of the"
+table-2,1;2,borderless,56,False,0,4. Certify to your non-foreign status for purposes of withholding under
+table-2,1;2,borderless,56,False,1,"first Protocol to the U.S.-China treaty (dated April 30, 1984) allows the"
+table-2,1;2,borderless,57,False,0,chapter 3 or 4 of the Code (if applicable); and
+table-2,1;2,borderless,57,False,1,provisions of Article 20 to continue to apply even after the Chinese
+table-2,1;2,borderless,58,False,0,5. Certify that FATCA code(s) entered on this form (if any) indicating
+table-2,1;2,borderless,58,False,1,student becomes a resident alien of the United States. A Chinese
+table-2,1;2,borderless,59,False,0,that you are exempt from the FATCA reporting is correct. See What Is
+table-2,1;2,borderless,59,False,1,student who qualifies for this exception (under paragraph 2 of the first
+table-2,1;2,borderless,60,False,0,"FATCA Reporting , later, for further information."
+table-2,1;2,borderless,60,False,1,Protocol) and is relying on this exception to claim an exemption from tax
+table-2,1;2,borderless,61,False,0,
+table-2,1;2,borderless,61,False,1,on their scholarship or fellowship income would attach to Form W-9 a
+table-2,1;2,borderless,62,False,0,Note: If you are a U.S. person and a requester gives you a form other
+table-2,1;2,borderless,62,False,1,statement that includes the information described above to support that
+table-2,1;2,borderless,63,False,0,"than Form W-9 to request your TIN, you must use the requester’s form if"
+table-2,1;2,borderless,63,False,1,exemption.
+table-2,1;2,borderless,64,False,0,it is substantially similar to this Form W-9.
+table-2,1;2,borderless,64,False,1,
+table-2,1;2,borderless,65,False,0,
+table-2,1;2,borderless,65,False,1,"If you are a nonresident alien or a foreign entity, give the requester the"
+table-2,1;2,borderless,66,False,0,"Definition of a U.S. person. For federal tax purposes, you are"
+table-2,1;2,borderless,66,False,1,appropriate completed Form W-8 or Form 8233.
+table-2,1;2,borderless,67,False,0,considered a U.S. person if you are:
+table-2,1;2,borderless,67,False,1,
+table-2,1;2,borderless,68,False,0,• An individual who is a U.S. citizen or U.S. resident alien;
+table-2,1;2,borderless,68,False,1,Backup Withholding
+table-2,1;2,borderless,69,False,0,"• A partnership, corporation, company, or association created or"
+table-2,1;2,borderless,69,False,1,What is backup withholding? Persons making certain payments to you
+table-2,1;2,borderless,70,False,0,organized in the United States or under the laws of the United States;
+table-2,1;2,borderless,70,False,1,must under certain conditions withhold and pay to the IRS 24% of such
+table-2,1;2,borderless,71,False,0,• An estate (other than a foreign estate); or
+table-2,1;2,borderless,71,False,1,payments. This is called “backup withholding.” Payments that may be
+table-2,1;2,borderless,72,False,0,
+table-2,1;2,borderless,72,False,1,"subject to backup withholding include, but are not limited to, interest,"
+table-2,1;2,borderless,73,False,0,• A domestic trust (as defined in Regulations section 301.7701-7).
+table-2,1;2,borderless,73,False,1,"tax-exempt interest, dividends, broker and barter exchange"
+table-2,1;2,borderless,74,False,0,Establishing U.S. status for purposes of chapter 3 and chapter 4
+table-2,1;2,borderless,74,False,1,"transactions, rents, royalties, nonemployee pay, payments made in"
+table-2,1;2,borderless,75,False,0,"withholding. Payments made to foreign persons, including certain"
+table-2,1;2,borderless,75,False,1,"settlement of payment card and third-party network transactions, and"
+table-2,1;2,borderless,76,False,0,"distributions, allocations of income, or transfers of sales proceeds, may"
+table-2,1;2,borderless,76,False,1,certain payments from fishing boat operators. Real estate transactions
+table-2,1;2,borderless,77,False,0,be subject to withholding under chapter 3 or chapter 4 of the Code
+table-2,1;2,borderless,77,False,1,are not subject to backup withholding.
+table-2,1;2,borderless,78,False,0,"(sections 1441–1474). Under those rules, if a Form W-9 or other"
+table-2,1;2,borderless,78,False,1,You will not be subject to backup withholding on payments you receive
+table-2,1;2,borderless,79,False,0,"certification of non-foreign status has not been received, a withholding"
+table-2,1;2,borderless,79,False,1,"if you give the requester your correct TIN, make the proper certifications,"
+table-2,1;2,borderless,80,False,0,"agent, transferee, or partnership (payor) generally applies presumption"
+table-2,1;2,borderless,80,False,1,and report all your taxable interest and dividends on your tax return.
+table-2,1;2,borderless,81,False,0,rules that may require the payor to withhold applicable tax from the
+table-2,1;2,borderless,81,False,1,
+table-2,1;2,borderless,82,False,0,"recipient, owner, transferor, or partner (payee). See Pub. 515,"
+table-2,1;2,borderless,82,False,1,Payments you receive will be subject to backup withholding if:
+table-2,1;2,borderless,83,False,0,Withholding of Tax on Nonresident Aliens and Foreign Entities.
+table-2,1;2,borderless,83,False,1,1. You do not furnish your TIN to the requester;
+table-2,1;2,borderless,84,False,0,The following persons must provide Form W-9 to the payor for
+table-2,1;2,borderless,84,False,1,2. You do not certify your TIN when required (see the instructions for
+table-2,1;2,borderless,85,False,0,purposes of establishing its non-foreign status.
+table-2,1;2,borderless,85,False,1,Part II for details);
+table-2,1;2,borderless,86,False,0,"• In the case of a disregarded entity with a U.S. owner, the U.S. owner"
+table-2,1;2,borderless,86,False,1,3. The IRS tells the requester that you furnished an incorrect TIN;
+table-2,1;2,borderless,87,False,0,of the disregarded entity and not the disregarded entity.
+table-2,1;2,borderless,87,False,1,4. The IRS tells you that you are subject to backup withholding
+table-2,1;2,borderless,88,False,0,"• In the case of a grantor trust with a U.S. grantor or other U.S. owner,"
+table-2,1;2,borderless,88,False,1,because you did not report all your interest and dividends on your tax
+table-2,1;2,borderless,89,False,0,"generally, the U.S. grantor or other U.S. owner of the grantor trust and"
+table-2,1;2,borderless,89,False,1,return (for reportable interest and dividends only); or
+table-2,1;2,borderless,90,False,0,not the grantor trust.
+table-2,1;2,borderless,90,False,1,5. You do not certify to the requester that you are not subject to
+table-2,1;2,borderless,91,False,0,"• In the case of a U.S. trust (other than a grantor trust), the U.S. trust"
+table-2,1;2,borderless,91,False,1,"backup withholding, as described in item 4 under “ By signing the filled-"
+table-2,1;2,borderless,92,False,0,and not the beneficiaries of the trust.
+table-2,1;2,borderless,92,False,1,out form ” above (for reportable interest and dividend accounts opened
+table-2,1;2,borderless,93,False,0,See Pub. 515 for more information on providing a Form W-9 or a
+table-2,1;2,borderless,93,False,1,after 1983 only).
+table-2,1;2,borderless,94,False,0,certification of non-foreign status to avoid withholding.
+table-2,1;2,borderless,94,False,1,
+table-3,3,ruled,0,True,0,IF the entity/individual on line 1 is a(n) . . .
+table-3,3,ruled,0,True,1,THEN check the box for . . .
+table-3,3,ruled,1,False,0,• Corporation
+table-3,3,ruled,1,False,1,Corporation.
+table-3,3,ruled,2,False,0,• Individual or • Sole proprietorship
+table-3,3,ruled,2,False,1,Individual/sole proprietor.
+table-3,3,ruled,3,False,0,• LLC classified as a partnership for U.S. federal tax purposes or • LLC that has filed Form 8832 or 2553 electing to be taxed as a corporation
+table-3,3,ruled,3,False,1,"Limited liability company and enter the appropriate tax classification: P = Partnership, C = C corporation, or S = S corporation."
+table-3,3,ruled,4,False,0,• Partnership
+table-3,3,ruled,4,False,1,Partnership.
+table-3,3,ruled,5,False,0,• Trust/estate
+table-3,3,ruled,5,False,1,Trust/estate.
+table-4,4;5;6,borderless,0,True,0,Form W-9 (Rev. 3-2024)
+table-4,4;5;6,borderless,0,True,1,Page 4
+table-4,4;5;6,borderless,1,False,0,2—The United States or any of its agencies or instrumentalities.
+table-4,4;5;6,borderless,1,False,1,"F—A dealer in securities, commodities, or derivative financial"
+table-4,4;5;6,borderless,2,False,0,"3—A state, the District of Columbia, a U.S. commonwealth or territory,"
+table-4,4;5;6,borderless,2,False,1,"instruments (including notional principal contracts, futures, forwards,"
+table-4,4;5;6,borderless,3,False,0,or any of their political subdivisions or instrumentalities.
+table-4,4;5;6,borderless,3,False,1,and options) that is registered as such under the laws of the United
+table-4,4;5;6,borderless,4,False,0,
+table-4,4;5;6,borderless,4,False,1,States or any state.
+table-4,4;5;6,borderless,5,False,0,"4—A foreign government or any of its political subdivisions, agencies,"
+table-4,4;5;6,borderless,5,False,1,
+table-4,4;5;6,borderless,6,False,0,or instrumentalities.
+table-4,4;5;6,borderless,6,False,1,G—A real estate investment trust.
+table-4,4;5;6,borderless,7,False,0,5—A corporation.
+table-4,4;5;6,borderless,7,False,1,H—A regulated investment company as defined in section 851 or an
+table-4,4;5;6,borderless,8,False,0,
+table-4,4;5;6,borderless,8,False,1,entity registered at all times during the tax year under the Investment
+table-4,4;5;6,borderless,9,False,0,6—A dealer in securities or commodities required to register in the
+table-4,4;5;6,borderless,9,False,1,Company Act of 1940.
+table-4,4;5;6,borderless,10,False,0,"United States, the District of Columbia, or a U.S. commonwealth or"
+table-4,4;5;6,borderless,10,False,1,
+table-4,4;5;6,borderless,11,False,0,territory.
+table-4,4;5;6,borderless,11,False,1,I—A common trust fund as defined in section 584(a).
+table-4,4;5;6,borderless,12,False,0,7—A futures commission merchant registered with the Commodity
+table-4,4;5;6,borderless,12,False,1,J—A bank as defined in section 581.
+table-4,4;5;6,borderless,13,False,0,Futures Trading Commission.
+table-4,4;5;6,borderless,13,False,1,K—A broker.
+table-4,4;5;6,borderless,14,False,0,8—A real estate investment trust.
+table-4,4;5;6,borderless,14,False,1,L—A trust exempt from tax under section 664 or described in section
+table-4,4;5;6,borderless,15,False,0,9—An entity registered at all times during the tax year under the
+table-4,4;5;6,borderless,15,False,1,4947(a)(1).
+table-4,4;5;6,borderless,16,False,0,Investment Company Act of 1940.
+table-4,4;5;6,borderless,16,False,1,M—A tax-exempt trust under a section 403(b) plan or section 457(g)
+table-4,4;5;6,borderless,17,False,0,10—A common trust fund operated by a bank under section 584(a).
+table-4,4;5;6,borderless,17,False,1,plan.
+table-4,4;5;6,borderless,18,False,0,11—A financial institution as defined under section 581.
+table-4,4;5;6,borderless,18,False,1,Note: You may wish to consult with the financial institution requesting
+table-4,4;5;6,borderless,19,False,0,
+table-4,4;5;6,borderless,19,False,1,this form to determine whether the FATCA code and/or exempt payee
+table-4,4;5;6,borderless,20,False,0,12—A middleman known in the investment community as a nominee or
+table-4,4;5;6,borderless,20,False,1,code should be completed.
+table-4,4;5;6,borderless,21,False,0,custodian.
+table-4,4;5;6,borderless,21,False,1,
+table-4,4;5;6,borderless,22,False,0,13—A trust exempt from tax under section 664 or described in section
+table-4,4;5;6,borderless,22,False,1,Line 5
+table-4,4;5;6,borderless,23,False,0,4947.
+table-4,4;5;6,borderless,23,False,1,"Enter your address (number, street, and apartment or suite number)."
+table-4,4;5;6,borderless,24,False,0,The following chart shows types of payments that may be exempt
+table-4,4;5;6,borderless,24,False,1,This is where the requester of this Form W-9 will mail your information
+table-4,4;5;6,borderless,25,False,0,from backup withholding. The chart applies to the exempt payees listed
+table-4,4;5;6,borderless,25,False,1,returns. If this address differs from the one the requester already has on
+table-4,4;5;6,borderless,26,False,0,"above, 1 through 13."
+table-4,4;5;6,borderless,26,False,1,"file, enter “NEW” at the top. If a new address is provided, there is still a"
+table-4,4;5;6,borderless,27,False,0,
+table-4,4;5;6,borderless,27,False,1,chance the old address will be used until the payor changes your
+table-4,4;5;6,borderless,28,False,0,IF the payment is for . . . THEN the payment is exempt
+table-4,4;5;6,borderless,28,False,1,address in their records.
+table-4,4;5;6,borderless,29,False,0,for . . .
+table-4,4;5;6,borderless,29,False,1,
+table-4,4;5;6,borderless,30,False,0,
+table-4,4;5;6,borderless,30,False,1,Line 6
+table-4,4;5;6,borderless,31,False,0,• Interest and dividend payments All exempt payees except
+table-4,4;5;6,borderless,31,False,1,
+table-4,4;5;6,borderless,32,False,0,for 7.
+table-4,4;5;6,borderless,32,False,1,"Enter your city, state, and ZIP code."
+table-4,4;5;6,borderless,33,False,0,• Broker transactions Exempt payees 1 through 4 and 6
+table-4,4;5;6,borderless,33,False,1,Part I. Taxpayer Identification Number (TIN)
+table-4,4;5;6,borderless,34,False,0,through 11 and all C corporations.
+table-4,4;5;6,borderless,34,False,1,
+table-4,4;5;6,borderless,35,False,0,S corporations must not enter an
+table-4,4;5;6,borderless,35,False,1,Enter your TIN in the appropriate box. If you are a resident alien and
+table-4,4;5;6,borderless,36,False,0,exempt payee code because they
+table-4,4;5;6,borderless,36,False,1,"you do not have, and are not eligible to get, an SSN, your TIN is your"
+table-4,4;5;6,borderless,37,False,0,are exempt only for sales of
+table-4,4;5;6,borderless,37,False,1,IRS ITIN. Enter it in the entry space for the Social security number. If you
+table-4,4;5;6,borderless,38,False,0,noncovered securities acquired
+table-4,4;5;6,borderless,38,False,1,"do not have an ITIN, see How to get a TIN below."
+table-4,4;5;6,borderless,39,False,0,prior to 2012.
+table-4,4;5;6,borderless,39,False,1,"If you are a sole proprietor and you have an EIN, you may enter either"
+table-4,4;5;6,borderless,40,False,0,• Barter exchange transactions Exempt payees 1 through 4.
+table-4,4;5;6,borderless,40,False,1,your SSN or EIN.
+table-4,4;5;6,borderless,41,False,0,and patronage dividends
+table-4,4;5;6,borderless,41,False,1,If you are a single-member LLC that is disregarded as an entity
+table-4,4;5;6,borderless,42,False,0,"• Payments over $600 required to Generally, exempt payees"
+table-4,4;5;6,borderless,42,False,1,"separate from its owner, enter the owner’s SSN (or EIN, if the owner has"
+table-4,4;5;6,borderless,43,False,0,be reported and direct sales over 1 through 5. 2
+table-4,4;5;6,borderless,43,False,1,"one). If the LLC is classified as a corporation or partnership, enter the"
+table-4,4;5;6,borderless,44,False,0,"$5,000 1"
+table-4,4;5;6,borderless,44,False,1,entity’s EIN.
+table-4,4;5;6,borderless,45,False,0,• Payments made in settlement of Exempt payees 1 through 4.
+table-4,4;5;6,borderless,45,False,1,"Note: See What Name and Number To Give the Requester , later, for"
+table-4,4;5;6,borderless,46,False,0,payment card or third-party
+table-4,4;5;6,borderless,46,False,1,further clarification of name and TIN combinations.
+table-4,4;5;6,borderless,47,False,0,network transactions
+table-4,4;5;6,borderless,47,False,1,"How to get a TIN. If you do not have a TIN, apply for one immediately."
+table-4,4;5;6,borderless,48,False,0,1
+table-4,4;5;6,borderless,48,False,1,"To apply for an SSN, get Form SS-5, Application for a Social Security"
+table-4,4;5;6,borderless,49,False,0,"See Form 1099-MISC, Miscellaneous Information, and its instructions."
+table-4,4;5;6,borderless,49,False,1,
+table-4,4;5;6,borderless,50,False,0,
+table-4,4;5;6,borderless,50,False,1,"Card, from your local SSA office or get this form online at"
+table-4,4;5;6,borderless,51,False,0,"2 However, the following payments made to a corporation and"
+table-4,4;5;6,borderless,51,False,1,www.SSA.gov . You may also get this form by calling 800-772-1213. Use
+table-4,4;5;6,borderless,52,False,0,reportable on Form 1099-MISC are not exempt from backup
+table-4,4;5;6,borderless,52,False,1,"Form W-7, Application for IRS Individual Taxpayer Identification"
+table-4,4;5;6,borderless,53,False,0,"withholding: medical and health care payments, attorneys’ fees, gross"
+table-4,4;5;6,borderless,53,False,1,"Number, to apply for an ITIN, or Form SS-4, Application for Employer"
+table-4,4;5;6,borderless,54,False,0,"proceeds paid to an attorney reportable under section 6045(f), and"
+table-4,4;5;6,borderless,54,False,1,"Identification Number, to apply for an EIN. You can apply for an EIN"
+table-4,4;5;6,borderless,55,False,0,payments for services paid by a federal executive agency.
+table-4,4;5;6,borderless,55,False,1,online by accessing the IRS website at www.irs.gov/EIN . Go to
+table-4,4;5;6,borderless,56,False,0,Exemption from FATCA reporting code. The following codes identify
+table-4,4;5;6,borderless,56,False,1,"www.irs.gov/Forms to view, download, or print Form W-7 and/or Form"
+table-4,4;5;6,borderless,57,False,0,payees that are exempt from reporting under FATCA. These codes
+table-4,4;5;6,borderless,57,False,1,"SS-4. Or, you can go to www.irs.gov/OrderForms to place an order and"
+table-4,4;5;6,borderless,58,False,0,apply to persons submitting this form for accounts maintained outside
+table-4,4;5;6,borderless,58,False,1,have Form W-7 and/or Form SS-4 mailed to you within 15 business
+table-4,4;5;6,borderless,59,False,0,"of the United States by certain foreign financial institutions. Therefore, if"
+table-4,4;5;6,borderless,59,False,1,days.
+table-4,4;5;6,borderless,60,False,0,you are only submitting this form for an account you hold in the United
+table-4,4;5;6,borderless,60,False,1,"If you are asked to complete Form W-9 but do not have a TIN, apply"
+table-4,4;5;6,borderless,61,False,0,"States, you may leave this field blank. Consult with the person"
+table-4,4;5;6,borderless,61,False,1,"for a TIN and enter “Applied For” in the space for the TIN, sign and date"
+table-4,4;5;6,borderless,62,False,0,requesting this form if you are uncertain if the financial institution is
+table-4,4;5;6,borderless,62,False,1,"the form, and give it to the requester. For interest and dividend"
+table-4,4;5;6,borderless,63,False,0,subject to these requirements. A requester may indicate that a code is
+table-4,4;5;6,borderless,63,False,1,"payments, and certain payments made with respect to readily tradable"
+table-4,4;5;6,borderless,64,False,0,not required by providing you with a Form W-9 with “Not Applicable” (or
+table-4,4;5;6,borderless,64,False,1,"instruments, you will generally have 60 days to get a TIN and give it to"
+table-4,4;5;6,borderless,65,False,0,any similar indication) entered on the line for a FATCA exemption code.
+table-4,4;5;6,borderless,65,False,1,the requester before you are subject to backup withholding on
+table-4,4;5;6,borderless,66,False,0,A—An organization exempt from tax under section 501(a) or any
+table-4,4;5;6,borderless,66,False,1,payments. The 60-day rule does not apply to other types of payments.
+table-4,4;5;6,borderless,67,False,0,individual retirement plan as defined in section 7701(a)(37).
+table-4,4;5;6,borderless,67,False,1,You will be subject to backup withholding on all such payments until
+table-4,4;5;6,borderless,68,False,0,
+table-4,4;5;6,borderless,68,False,1,you provide your TIN to the requester.
+table-4,4;5;6,borderless,69,False,0,B—The United States or any of its agencies or instrumentalities.
+table-4,4;5;6,borderless,69,False,1,
+table-4,4;5;6,borderless,70,False,0,"C—A state, the District of Columbia, a U.S. commonwealth or"
+table-4,4;5;6,borderless,70,False,1,Note: Entering “Applied For” means that you have already applied for a
+table-4,4;5;6,borderless,71,False,0,
+table-4,4;5;6,borderless,71,False,1,TIN or that you intend to apply for one soon. See also Establishing U.S.
+table-4,4;5;6,borderless,72,False,0,"territory, or any of their political subdivisions or instrumentalities."
+table-4,4;5;6,borderless,72,False,1,
+table-4,4;5;6,borderless,73,False,0,
+table-4,4;5;6,borderless,73,False,1,"status for purposes of chapter 3 and chapter 4 withholding , earlier, for"
+table-4,4;5;6,borderless,74,False,0,D—A corporation the stock of which is regularly traded on one or
+table-4,4;5;6,borderless,74,False,1,when you may instead be subject to withholding under chapter 3 or 4 of
+table-4,4;5;6,borderless,75,False,0,"more established securities markets, as described in Regulations"
+table-4,4;5;6,borderless,75,False,1,the Code.
+table-4,4;5;6,borderless,76,False,0,section 1.1472-1(c)(1)(i).
+table-4,4;5;6,borderless,76,False,1,
+table-4,4;5;6,borderless,77,False,0,
+table-4,4;5;6,borderless,77,False,1,Caution: A disregarded U.S. entity that has a foreign owner must use
+table-4,4;5;6,borderless,78,False,0,E—A corporation that is a member of the same expanded affiliated
+table-4,4;5;6,borderless,78,False,1,the appropriate Form W-8.
+table-4,4;5;6,borderless,79,False,0,group as a corporation described in Regulations section 1.1472-1(c)(1)(i).
+table-4,4;5;6,borderless,79,False,1,
+table-4,4;5;6,borderless,80,False,0,Form W-9 (Rev. 3-2024)
+table-4,4;5;6,borderless,80,False,1,Page 5
+table-4,4;5;6,borderless,81,False,0,Part II. Certification
+table-4,4;5;6,borderless,81,False,1,For this type of account: Give name and EIN of:
+table-4,4;5;6,borderless,82,False,0,"To establish to the withholding agent that you are a U.S. person, or"
+table-4,4;5;6,borderless,82,False,1,8. Disregarded entity not owned by an The owner
+table-4,4;5;6,borderless,83,False,0,"resident alien, sign Form W-9. You may be requested to sign by the"
+table-4,4;5;6,borderless,83,False,1,individual
+table-4,4;5;6,borderless,84,False,0,"withholding agent even if item 1, 4, or 5 below indicates otherwise."
+table-4,4;5;6,borderless,84,False,1,"9. A valid trust, estate, or pension trust Legal entity 4"
+table-4,4;5;6,borderless,85,False,0,"For a joint account, only the person whose TIN is shown in Part I"
+table-4,4;5;6,borderless,85,False,1,10. Corporation or LLC electing corporate The corporation
+table-4,4;5;6,borderless,86,False,0,"should sign (when required). In the case of a disregarded entity, the"
+table-4,4;5;6,borderless,86,False,1,status on Form 8832 or Form 2553
+table-4,4;5;6,borderless,87,False,0,"person identified on line 1 must sign. Exempt payees, see Exempt payee"
+table-4,4;5;6,borderless,87,False,1,"11. Association, club, religious, charitable, The organization"
+table-4,4;5;6,borderless,88,False,0,"code , earlier."
+table-4,4;5;6,borderless,88,False,1,"educational, or other tax-exempt"
+table-4,4;5;6,borderless,89,False,0,Signature requirements. Complete the certification as indicated in
+table-4,4;5;6,borderless,89,False,1,organization
+table-4,4;5;6,borderless,90,False,0,items 1 through 5 below.
+table-4,4;5;6,borderless,90,False,1,12. Partnership or multi-member LLC The partnership
+table-4,4;5;6,borderless,91,False,0,"1. Interest, dividend, and barter exchange accounts opened"
+table-4,4;5;6,borderless,91,False,1,13. A broker or registered nominee The broker or nominee
+table-4,4;5;6,borderless,92,False,0,before 1984 and broker accounts considered active during 1983.
+table-4,4;5;6,borderless,92,False,1,14. Account with the Department of The public entity
+table-4,4;5;6,borderless,93,False,0,"You must give your correct TIN, but you do not have to sign the"
+table-4,4;5;6,borderless,93,False,1,Agriculture in the name of a public
+table-4,4;5;6,borderless,94,False,0,certification.
+table-4,4;5;6,borderless,94,False,1,entity (such as a state or local
+table-4,4;5;6,borderless,95,False,0,
+table-4,4;5;6,borderless,95,False,1,"government, school district, or prison)"
+table-4,4;5;6,borderless,96,False,0,"2. Interest, dividend, broker, and barter exchange accounts"
+table-4,4;5;6,borderless,96,False,1,that receives agricultural program
+table-4,4;5;6,borderless,97,False,0,opened after 1983 and broker accounts considered inactive during
+table-4,4;5;6,borderless,97,False,1,payments
+table-4,4;5;6,borderless,98,False,0,1983. You must sign the certification or backup withholding will apply. If
+table-4,4;5;6,borderless,98,False,1,
+table-4,4;5;6,borderless,99,False,0,
+table-4,4;5;6,borderless,99,False,1,15. Grantor trust filing Form 1041 or The trust
+table-4,4;5;6,borderless,100,False,0,you are subject to backup withholding and you are merely providing
+table-4,4;5;6,borderless,100,False,1,
+table-4,4;5;6,borderless,101,False,0,
+table-4,4;5;6,borderless,101,False,1,"under the Optional Filing Method 2,"
+table-4,4;5;6,borderless,102,False,0,"your correct TIN to the requester, you must cross out item 2 in the"
+table-4,4;5;6,borderless,102,False,1,requiring Form 1099 (see Regulations
+table-4,4;5;6,borderless,103,False,0,certification before signing the form.
+table-4,4;5;6,borderless,103,False,1,section 1.671-4(b)(2)(i)(B))**
+table-4,4;5;6,borderless,104,False,0,3. Real estate transactions. You must sign the certification. You may
+table-4,4;5;6,borderless,104,False,1,
+table-4,4;5;6,borderless,105,False,0,
+table-4,4;5;6,borderless,105,False,1,1 List first and circle the name of the person whose number you furnish.
+table-4,4;5;6,borderless,106,False,0,cross out item 2 of the certification.
+table-4,4;5;6,borderless,106,False,1,
+table-4,4;5;6,borderless,107,False,0,
+table-4,4;5;6,borderless,107,False,1,"If only one person on a joint account has an SSN, that person’s number"
+table-4,4;5;6,borderless,108,False,0,"4. Other payments. You must give your correct TIN, but you do not"
+table-4,4;5;6,borderless,108,False,1,must be furnished.
+table-4,4;5;6,borderless,109,False,0,have to sign the certification unless you have been notified that you
+table-4,4;5;6,borderless,109,False,1,
+table-4,4;5;6,borderless,110,False,0,have previously given an incorrect TIN. “Other payments” include
+table-4,4;5;6,borderless,110,False,1,2 Circle the minor’s name and furnish the minor’s SSN.
+table-4,4;5;6,borderless,111,False,0,payments made in the course of the requester’s trade or business for
+table-4,4;5;6,borderless,111,False,1,"3 You must show your individual name on line 1, and enter your business"
+table-4,4;5;6,borderless,112,False,0,"rents, royalties, goods (other than bills for merchandise), medical and"
+table-4,4;5;6,borderless,112,False,1,"or DBA name, if any, on line 2. You may use either your SSN or EIN (if"
+table-4,4;5;6,borderless,113,False,0,"health care services (including payments to corporations), payments to"
+table-4,4;5;6,borderless,113,False,1,"you have one), but the IRS encourages you to use your SSN."
+table-4,4;5;6,borderless,114,False,0,"a nonemployee for services, payments made in settlement of payment"
+table-4,4;5;6,borderless,114,False,1,"4 List first and circle the name of the trust, estate, or pension trust. (Do"
+table-4,4;5;6,borderless,115,False,0,"card and third-party network transactions, payments to certain fishing"
+table-4,4;5;6,borderless,115,False,1,not furnish the TIN of the personal representative or trustee unless the
+table-4,4;5;6,borderless,116,False,0,"boat crew members and fishermen, and gross proceeds paid to"
+table-4,4;5;6,borderless,116,False,1,legal entity itself is not designated in the account title.)
+table-4,4;5;6,borderless,117,False,0,attorneys (including payments to corporations).
+table-4,4;5;6,borderless,117,False,1,
+table-4,4;5;6,borderless,118,False,0,
+table-4,4;5;6,borderless,118,False,1,* Note: The grantor must also provide a Form W-9 to the trustee of the
+table-4,4;5;6,borderless,119,False,0,"5. Mortgage interest paid by you, acquisition or abandonment of"
+table-4,4;5;6,borderless,119,False,1,trust.
+table-4,4;5;6,borderless,120,False,0,"secured property, cancellation of debt, qualified tuition program"
+table-4,4;5;6,borderless,120,False,1,
+table-4,4;5;6,borderless,121,False,0,"payments (under section 529), ABLE accounts (under section 529A),"
+table-4,4;5;6,borderless,121,False,1,"** For more information on optional filing methods for grantor trusts, see"
+table-4,4;5;6,borderless,122,False,0,"IRA, Coverdell ESA, Archer MSA or HSA contributions or"
+table-4,4;5;6,borderless,122,False,1,the Instructions for Form 1041.
+table-4,4;5;6,borderless,123,False,0,"distributions, and pension distributions. You must give your correct"
+table-4,4;5;6,borderless,123,False,1,"Note: If no name is circled when more than one name is listed, the"
+table-4,4;5;6,borderless,124,False,0,"TIN, but you do not have to sign the certification."
+table-4,4;5;6,borderless,124,False,1,number will be considered to be that of the first name listed.
+table-4,4;5;6,borderless,125,False,0,What Name and Number To Give the Requester
+table-4,4;5;6,borderless,125,False,1,Secure Your Tax Records From Identity Theft
+table-4,4;5;6,borderless,126,False,0,For this type of account: Give name and SSN of:
+table-4,4;5;6,borderless,126,False,1,"Identity theft occurs when someone uses your personal information,"
+table-4,4;5;6,borderless,127,False,0,1. Individual The individual
+table-4,4;5;6,borderless,127,False,1,"such as your name, SSN, or other identifying information, without your"
+table-4,4;5;6,borderless,128,False,0,
+table-4,4;5;6,borderless,128,False,1,permission to commit fraud or other crimes. An identity thief may use
+table-4,4;5;6,borderless,129,False,0,"2. Two or more individuals (joint account) The actual owner of the account or,"
+table-4,4;5;6,borderless,129,False,1,
+table-4,4;5;6,borderless,130,False,0,
+table-4,4;5;6,borderless,130,False,1,your SSN to get a job or may file a tax return using your SSN to receive
+table-4,4;5;6,borderless,131,False,0,"other than an account maintained by if combined funds, the first individual"
+table-4,4;5;6,borderless,131,False,1,
+table-4,4;5;6,borderless,132,False,0,an FFI on the account 1
+table-4,4;5;6,borderless,132,False,1,a refund.
+table-4,4;5;6,borderless,133,False,0,3. Two or more U.S. persons Each holder of the account
+table-4,4;5;6,borderless,133,False,1,To reduce your risk:
+table-4,4;5;6,borderless,134,False,0,(joint account maintained by an FFI)
+table-4,4;5;6,borderless,134,False,1,"• Protect your SSN,"
+table-4,4;5;6,borderless,135,False,0,4. Custodial account of a minor The minor 2
+table-4,4;5;6,borderless,135,False,1,"• Ensure your employer is protecting your SSN, and"
+table-4,4;5;6,borderless,136,False,0,(Uniform Gift to Minors Act)
+table-4,4;5;6,borderless,136,False,1,
+table-4,4;5;6,borderless,137,False,0,
+table-4,4;5;6,borderless,137,False,1,• Be careful when choosing a tax return preparer.
+table-4,4;5;6,borderless,138,False,0,5. a. The usual revocable savings trust The grantor-trustee 1
+table-4,4;5;6,borderless,138,False,1,
+table-4,4;5;6,borderless,139,False,0,(grantor is also trustee)
+table-4,4;5;6,borderless,139,False,1,If your tax records are affected by identity theft and you receive a
+table-4,4;5;6,borderless,140,False,0,1
+table-4,4;5;6,borderless,140,False,1,"notice from the IRS, respond right away to the name and phone number"
+table-4,4;5;6,borderless,141,False,0,b. So-called trust account that is not The actual owner
+table-4,4;5;6,borderless,141,False,1,printed on the IRS notice or letter.
+table-4,4;5;6,borderless,142,False,0,a legal or valid trust under state law
+table-4,4;5;6,borderless,142,False,1,
+table-4,4;5;6,borderless,143,False,0,6. Sole proprietorship or disregarded The owner 3
+table-4,4;5;6,borderless,143,False,1,If your tax records are not currently affected by identity theft but you
+table-4,4;5;6,borderless,144,False,0,entity owned by an individual
+table-4,4;5;6,borderless,144,False,1,"think you are at risk due to a lost or stolen purse or wallet, questionable"
+table-4,4;5;6,borderless,145,False,0,
+table-4,4;5;6,borderless,145,False,1,"credit card activity, or a questionable credit report, contact the IRS"
+table-4,4;5;6,borderless,146,False,0,7. Grantor trust filing under Optional The grantor*
+table-4,4;5;6,borderless,146,False,1,Identity Theft Hotline at 800-908-4490 or submit Form 14039.
+table-4,4;5;6,borderless,147,False,0,Filing Method 1 (see Regulations
+table-4,4;5;6,borderless,147,False,1,
+table-4,4;5;6,borderless,148,False,0,section 1.671-4(b)(2)(i)(A))**
+table-4,4;5;6,borderless,148,False,1,"For more information, see Pub. 5027, Identity Theft Information for"
+table-4,4;5;6,borderless,149,False,0,
+table-4,4;5;6,borderless,149,False,1,Taxpayers.
+table-4,4;5;6,borderless,150,False,0,Form W-9 (Rev. 3-2024)
+table-4,4;5;6,borderless,150,False,1,Page 6
+table-4,4;5;6,borderless,151,False,0,Victims of identity theft who are experiencing economic harm or a
+table-4,4;5;6,borderless,151,False,1,Privacy Act Notice
+table-4,4;5;6,borderless,152,False,0,"systemic problem, or are seeking help in resolving tax problems that"
+table-4,4;5;6,borderless,152,False,1,
+table-4,4;5;6,borderless,153,False,0,"have not been resolved through normal channels, may be eligible for"
+table-4,4;5;6,borderless,153,False,1,Section 6109 of the Internal Revenue Code requires you to provide your
+table-4,4;5;6,borderless,154,False,0,Taxpayer Advocate Service (TAS) assistance. You can reach TAS by
+table-4,4;5;6,borderless,154,False,1,correct TIN to persons (including federal agencies) who are required to
+table-4,4;5;6,borderless,155,False,0,calling the TAS toll-free case intake line at 877-777-4778 or TTY/TDD
+table-4,4;5;6,borderless,155,False,1,"file information returns with the IRS to report interest, dividends, or"
+table-4,4;5;6,borderless,156,False,0,800-829-4059.
+table-4,4;5;6,borderless,156,False,1,certain other income paid to you; mortgage interest you paid; the
+table-4,4;5;6,borderless,157,False,0,
+table-4,4;5;6,borderless,157,False,1,acquisition or abandonment of secured property; the cancellation of
+table-4,4;5;6,borderless,158,False,0,Protect yourself from suspicious emails or phishing schemes.
+table-4,4;5;6,borderless,158,False,1,"debt; or contributions you made to an IRA, Archer MSA, or HSA. The"
+table-4,4;5;6,borderless,159,False,0,Phishing is the creation and use of email and websites designed to
+table-4,4;5;6,borderless,159,False,1,person collecting this form uses the information on the form to file
+table-4,4;5;6,borderless,160,False,0,mimic legitimate business emails and websites. The most common act
+table-4,4;5;6,borderless,160,False,1,"information returns with the IRS, reporting the above information."
+table-4,4;5;6,borderless,161,False,0,is sending an email to a user falsely claiming to be an established
+table-4,4;5;6,borderless,161,False,1,Routine uses of this information include giving it to the Department of
+table-4,4;5;6,borderless,162,False,0,legitimate enterprise in an attempt to scam the user into surrendering
+table-4,4;5;6,borderless,162,False,1,"Justice for civil and criminal litigation and to cities, states, the District of"
+table-4,4;5;6,borderless,163,False,0,private information that will be used for identity theft.
+table-4,4;5;6,borderless,163,False,1,"Columbia, and U.S. commonwealths and territories for use in"
+table-4,4;5;6,borderless,164,False,0,"The IRS does not initiate contacts with taxpayers via emails. Also, the"
+table-4,4;5;6,borderless,164,False,1,administering their laws. The information may also be disclosed to other
+table-4,4;5;6,borderless,165,False,0,IRS does not request personal detailed information through email or ask
+table-4,4;5;6,borderless,165,False,1,"countries under a treaty, to federal and state agencies to enforce civil"
+table-4,4;5;6,borderless,166,False,0,"taxpayers for the PIN numbers, passwords, or similar secret access"
+table-4,4;5;6,borderless,166,False,1,"and criminal laws, or to federal law enforcement and intelligence"
+table-4,4;5;6,borderless,167,False,0,"information for their credit card, bank, or other financial accounts."
+table-4,4;5;6,borderless,167,False,1,agencies to combat terrorism. You must provide your TIN whether or not
+table-4,4;5;6,borderless,168,False,0,"If you receive an unsolicited email claiming to be from the IRS,"
+table-4,4;5;6,borderless,168,False,1,"you are required to file a tax return. Under section 3406, payors must"
+table-4,4;5;6,borderless,169,False,0,forward this message to phishing@irs.gov . You may also report misuse
+table-4,4;5;6,borderless,169,False,1,"generally withhold a percentage of taxable interest, dividends, and"
+table-4,4;5;6,borderless,170,False,0,"of the IRS name, logo, or other IRS property to the Treasury Inspector"
+table-4,4;5;6,borderless,170,False,1,certain other payments to a payee who does not give a TIN to the payor.
+table-4,4;5;6,borderless,171,False,0,General for Tax Administration (TIGTA) at 800-366-4484. You can
+table-4,4;5;6,borderless,171,False,1,Certain penalties may also apply for providing false or fraudulent
+table-4,4;5;6,borderless,172,False,0,forward suspicious emails to the Federal Trade Commission at
+table-4,4;5;6,borderless,172,False,1,information.
+table-4,4;5;6,borderless,173,False,0,spam@uce.gov or report them at www.ftc.gov/complaint . You can
+table-4,4;5;6,borderless,173,False,1,
+table-4,4;5;6,borderless,174,False,0,contact the FTC at www.ftc.gov/idtheft or 877-IDTHEFT (877-438-4338).
+table-4,4;5;6,borderless,174,False,1,
+table-4,4;5;6,borderless,175,False,0,"If you have been the victim of identity theft, see www.IdentityTheft.gov"
+table-4,4;5;6,borderless,175,False,1,
+table-4,4;5;6,borderless,176,False,0,and Pub. 5027.
+table-4,4;5;6,borderless,176,False,1,
+table-4,4;5;6,borderless,177,False,0,Go to www.irs.gov/IdentityTheft to learn more about identity theft and
+table-4,4;5;6,borderless,177,False,1,
+table-4,4;5;6,borderless,178,False,0,how to reduce your risk.
+table-4,4;5;6,borderless,178,False,1,

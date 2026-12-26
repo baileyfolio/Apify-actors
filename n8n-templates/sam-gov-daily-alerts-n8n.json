@@ -1,0 +1,319 @@
+{
+  "name": "SAM.gov Daily Contract Opportunity Alerts (BaileyFolio)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (about 5 minutes)\n\n**1. Apify token.** In n8n go to *Credentials -> New -> Header Auth*.\n- Name: `Authorization`\n- Value: `Bearer <YOUR_APIFY_API_TOKEN>` (Apify Console -> Settings -> API & Integrations)\n\nOpen **Run SAM.gov Monitor (Apify)** and pick that credential under *Header Auth*. The token stays in n8n credentials and is never stored inside this workflow.\n\n**2. Edit the Actor input** in **Run SAM.gov Monitor (Apify)** -> *Body (JSON)*. Field names match the Actor's input schema exactly. See the middle note for what each filter does.\n\n**3. Notifications.** Open **Send Slack Alert**, connect your Slack credential and choose the channel. Open **Send Email Alert**, connect SMTP, and set *From* / *To*. Delete whichever alert node you don't need.\n\n**4. Test.** Click **Run Manually (test)** once. The first run returns all current matches because nothing has been seen yet. If you only want alerts for notices posted *after* setup, run it once with `\"onlyNew\": false, \"markSeen\": true` to record the current notices, then set `\"onlyNew\": true` again before activating.\n\n**5. Activate** the workflow. It runs every day at 7:00 AM (workflow timezone: America/New_York; change it in *Workflow settings*).\n\nActor: [sam-gov-contract-opportunity-monitor](https://apify.com/baileyfolio/sam-gov-contract-opportunity-monitor) - Actor ID `slugthz3bfztsiO3A` - runs at 512 MB.",
+        "height": 500,
+        "width": 760,
+        "color": 5
+      },
+      "id": "2dd1ca92-ebd3-59c5-b37f-0fb8249bfbe0",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Actor input: filters & only-new dedupe\n\nEdit the JSON body in **Run SAM.gov Monitor (Apify)**:\n\n- `naicsCodes`: e.g. `[\"541511\"]`; prefixes work (`\"5415\"`)\n- `pscCodes`: PSC codes, exact or prefix\n- `setAsideTypes`: e.g. `\"Small Business\"`, `\"8(a)\"`, `\"WOSB\"`, `\"SDVOSB\"`, `\"HUBZone\"`\n- `states`: place-of-performance codes, e.g. `[\"VA\", \"MD\"]`\n- `minDaysUntilDeadline`: skip notices closing sooner than N days\n- `includeKeywords` / `excludeKeywords`: match title, description, agency\n- `noticeTypes`: e.g. `[\"Solicitation\", \"Sources Sought\"]`\n- `onlyActive`: `true` keeps only active notices\n- `maxRecords`: cap per run (controls cost)\n\n**Only-new alerts:** `onlyNew: true` makes each run return only notices not returned before. Seen NoticeIds are remembered in the named key-value store `stateStoreName` (`n8n-sam-gov-daily-alerts`). Give each separate monitor its own store name.\n\nThe first run has no history, so it returns every current match. To start clean, see step 4 in the setup note.",
+        "height": 500,
+        "width": 560,
+        "color": 3
+      },
+      "id": "c9275abc-0de0-5663-b90c-0871b7aca5b6",
+      "name": "Filters & Dedupe",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Notifications\n\nBoth alert nodes receive **one item** containing:\n- `count`: number of new records\n- `subject`: email subject line\n- `slackText`: Slack mrkdwn message (top 15 records)\n- `emailHtml`: HTML email with a table of the top 15 records\n- `records`: the full list of new records (use it for Google Sheets, Airtable, a database, etc.)\n\nIf nothing new was found, the workflow ends at **No New Results (stop)** and sends nothing, so you never get empty alerts.\n\nTip: to log every record to a sheet, add a *Split Out* node on `records` after the true branch of **Any New Results?**.",
+        "height": 500,
+        "width": 620,
+        "color": 4
+      },
+      "id": "5bbbe273-1d7f-536c-a3f2-d13986c82d3c",
+      "name": "Notifications",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "fd88f48e-20da-583d-a89c-957cd3218110",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "36fb321e-5800-51d1-8df8-aef71f49901d",
+      "name": "Run Manually (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/slugthz3bfztsiO3A/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "memory",
+              "value": "512"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"naicsCodes\": [\n    \"541511\"\n  ],\n  \"pscCodes\": [],\n  \"setAsideTypes\": [],\n  \"states\": [],\n  \"includeKeywords\": [],\n  \"excludeKeywords\": [],\n  \"noticeTypes\": [],\n  \"onlyActive\": true,\n  \"onlyNew\": true,\n  \"markSeen\": true,\n  \"stateStoreName\": \"n8n-sam-gov-daily-alerts\",\n  \"maxRecords\": 100\n}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "id": "83263cd1-248b-5724-a948-25d2569e94dd",
+      "name": "Run SAM.gov Monitor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Turns the Actor's dataset items into ONE digest item for Slack and email.\n// Handles both response shapes: one item per record, or a single item holding an array.\nconst MAX_LINES = 15;\nconst ACTOR_URL = 'https://apify.com/baileyfolio/sam-gov-contract-opportunity-monitor';\n\nlet records = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  if (Array.isArray(j)) records.push(...j);\n  else if (Array.isArray(j.data)) records.push(...j.data);\n  else if (j && typeof j === 'object' && (j.noticeId || j.title)) records.push(j);\n}\n// Optional extra filter: keep only these notice types (leave empty to keep all).\nconst KEEP_TYPES = [];\nif (KEEP_TYPES.length) records = records.filter(r => KEEP_TYPES.includes(r.type));\n\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst day = (s) => (s ? String(s).slice(0, 10) : '');\nconst count = records.length;\nconst shown = records.slice(0, MAX_LINES);\nconst more = count > MAX_LINES ? `\\n…and ${count - MAX_LINES} more in the run dataset.` : '';\n\nconst slackLines = shown.map(r => {\n  const due = r.responseDeadline ? ` · due ${day(r.responseDeadline)}${r.daysUntilDeadline != null ? ` (${r.daysUntilDeadline}d)` : ''}` : '';\n  const setAside = r.setAside ? ` · ${r.setAside}` : '';\n  const title = r.link ? `<${r.link}|${r.title || r.noticeId}>` : (r.title || r.noticeId);\n  return `• ${title}\\n   ${r.type || ''} · ${r.subTier || r.department || ''} · NAICS ${r.naicsCode || 'n/a'}${setAside}${due}`;\n});\nconst slackText = `*${count} new SAM.gov opportunit${count === 1 ? 'y' : 'ies'}*\\n${slackLines.join('\\n')}${more}\\n\\n<${ACTOR_URL}|SAM.gov Contract Opportunity Monitor by BaileyFolio>`;\n\nconst rows = shown.map(r => `<tr><td><a href=\"${esc(r.link)}\">${esc(r.title || r.noticeId)}</a></td><td>${esc(r.type)}</td><td>${esc(r.subTier || r.department)}</td><td>${esc(r.naicsCode)}</td><td>${esc(r.setAside)}</td><td>${esc(day(r.responseDeadline))}</td><td>${esc(r.daysUntilDeadline ?? '')}</td></tr>`).join('');\nconst emailHtml = `<h2>${count} new SAM.gov opportunit${count === 1 ? 'y' : 'ies'}</h2><table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px\"><tr><th>Title</th><th>Type</th><th>Agency</th><th>NAICS</th><th>Set-aside</th><th>Deadline</th><th>Days left</th></tr>${rows}</table>${count > MAX_LINES ? `<p>…and ${count - MAX_LINES} more in the run dataset.</p>` : ''}<p style=\"color:#666\">Sent by your n8n workflow using the <a href=\"${ACTOR_URL}\">SAM.gov Contract Opportunity Monitor</a> by BaileyFolio.</p>`;\n\nreturn [{ json: { count, subject: `${count} new SAM.gov opportunit${count === 1 ? 'y' : 'ies'}`, slackText, emailHtml, records } }];\n"
+      },
+      "id": "c2024ee9-ba6e-5900-be4f-05f7a6b29307",
+      "name": "Normalize Records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a685d0d1-cf68-5555-a88b-23fdcd4c00d0",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "7b958dba-fed3-58cc-85f9-bcee6044afa8",
+      "name": "Any New Results?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "ee312a0f-ed66-5502-b2de-4a28a76d089e",
+      "name": "No New Results (stop)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#alerts",
+          "mode": "name"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "1cda3be0-db1c-5c38-b052-860bf2ddb10a",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1060,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@example.com",
+        "toEmail": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.emailHtml }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b361709c-74f6-5158-a3b4-56e8ecc30288",
+      "name": "Send Email Alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run SAM.gov Monitor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually (test)": {
+      "main": [
+        [
+          {
+            "node": "Run SAM.gov Monitor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run SAM.gov Monitor (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Records": {
+      "main": [
+        [
+          {
+            "node": "Any New Results?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any New Results?": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Results (stop)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
