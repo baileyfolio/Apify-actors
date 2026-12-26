@@ -1,0 +1,319 @@
+{
+  "name": "FDA Food, Drug & Device Recall Alerts (BaileyFolio)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (about 5 minutes)\n\n**1. Apify token.** In n8n go to *Credentials -> New -> Header Auth*.\n- Name: `Authorization`\n- Value: `Bearer <YOUR_APIFY_API_TOKEN>` (Apify Console -> Settings -> API & Integrations)\n\nOpen **Run FDA Recall Monitor (Apify)** and pick that credential under *Header Auth*. The token stays in n8n credentials and is never stored inside this workflow.\n\n**2. Edit the Actor input** in **Run FDA Recall Monitor (Apify)** -> *Body (JSON)*. Field names match the Actor's input schema exactly. See the middle note for what each filter does.\n\n**3. Notifications.** Open **Send Slack Alert**, connect your Slack credential and choose the channel. Open **Send Email Alert**, connect SMTP, and set *From* / *To*. Delete whichever alert node you don't need.\n\n**4. Test.** Click **Run Manually (test)** once. The first run returns all recalls reported in the last `daysBack` days because nothing has been seen yet; later daily runs return only newly reported recalls.\n\n**5. Activate** the workflow. It runs every day at 8:00 AM (workflow timezone: America/New_York; change it in *Workflow settings*).\n\nActor: [fda-recalls-enforcement-monitor](https://apify.com/baileyfolio/fda-recalls-enforcement-monitor) - Actor ID `AB6MQ5h1EkxPvrwdv` - runs at 256 MB.",
+        "height": 500,
+        "width": 760,
+        "color": 5
+      },
+      "id": "8cd55441-0260-5bff-8aa7-0902eeacbe11",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Actor input: filters & only-new dedupe\n\nEdit the JSON body in **Run FDA Recall Monitor (Apify)**:\n\n- `categories`: any of `\"food\"`, `\"drug\"`, `\"device\"` (all three by default)\n- `classification`: e.g. `[\"Class I\"]` for the most serious recalls; empty = all\n- `status`: `\"Ongoing\"`, `\"Completed\"`, `\"Terminated\"`, `\"Pending\"`; `\"\"` = all\n- `searchQuery`: keywords across product, reason and firm\n- `recallingFirm`: firm name or part of it\n- `state`: two-letter state of the recalling firm\n- `daysBack`: report-date lookback (default 30), or `dateFrom` / `dateTo` (`YYYY-MM-DD`)\n- `maxItems`: 1-1000\n- `apiKey`: optional openFDA key for higher rate limits (store it in an n8n credential, not in plain text)\n\n**Only-new alerts:** `onlyNew: true` makes each run return only recalls not returned before, remembered in the named key-value store `stateStoreName` (`n8n-fda-recall-alerts`). Alerts list Class I recalls first.",
+        "height": 500,
+        "width": 560,
+        "color": 3
+      },
+      "id": "5e81155b-bc84-5cf1-9afa-4fc4fcb515cd",
+      "name": "Filters & Dedupe",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Notifications\n\nBoth alert nodes receive **one item** containing:\n- `count`: number of new records\n- `subject`: email subject line\n- `slackText`: Slack mrkdwn message (top 15 records)\n- `emailHtml`: HTML email with a table of the top 15 records\n- `records`: the full list of new records (use it for Google Sheets, Airtable, a database, etc.)\n\nIf nothing new was found, the workflow ends at **No New Results (stop)** and sends nothing, so you never get empty alerts.\n\nTip: to log every record to a sheet, add a *Split Out* node on `records` after the true branch of **Any New Results?**.",
+        "height": 500,
+        "width": 620,
+        "color": 4
+      },
+      "id": "94f4f176-711e-5d6b-8027-b26cf9948908",
+      "name": "Notifications",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "7873095e-ca7c-5b8f-872a-52cf139b4afb",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "593f7aa7-66f8-55a6-8e09-0f6b0757f43a",
+      "name": "Run Manually (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/AB6MQ5h1EkxPvrwdv/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "memory",
+              "value": "256"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"categories\": [\n    \"food\",\n    \"drug\",\n    \"device\"\n  ],\n  \"classification\": [],\n  \"status\": \"\",\n  \"daysBack\": 30,\n  \"maxItems\": 200,\n  \"onlyNew\": true,\n  \"stateStoreName\": \"n8n-fda-recall-alerts\"\n}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "id": "f2e67155-7e99-57ff-b28d-d3fddec55b38",
+      "name": "Run FDA Recall Monitor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Turns the Actor's dataset items into ONE digest item for Slack and email.\n// Handles both response shapes: one item per record, or a single item holding an array.\nconst MAX_LINES = 15;\nconst ACTOR_URL = 'https://apify.com/baileyfolio/fda-recalls-enforcement-monitor';\nconst CLASS_ORDER = { 'Class I': 0, 'Class II': 1, 'Class III': 2 };\n\nlet records = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  if (Array.isArray(j)) records.push(...j);\n  else if (Array.isArray(j.data)) records.push(...j.data);\n  else if (j && typeof j === 'object' && (j.recall_number || j.event_id)) records.push(j);\n}\n// Most serious first (Class I), then newest report date.\nrecords.sort((a, b) => ((CLASS_ORDER[a.classification] ?? 9) - (CLASS_ORDER[b.classification] ?? 9)) || String(b.report_date || '').localeCompare(String(a.report_date || '')));\n\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst clip = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; };\nconst count = records.length;\nconst classI = records.filter(r => r.classification === 'Class I').length;\nconst shown = records.slice(0, MAX_LINES);\nconst more = count > MAX_LINES ? `\\n…and ${count - MAX_LINES} more in the run dataset.` : '';\nconst headline = `${count} new FDA recall${count === 1 ? '' : 's'}${classI ? ` (${classI} Class I)` : ''}`;\n\nconst slackLines = shown.map(r => {\n  const label = `${r.recalling_firm || 'Unknown firm'} · ${r.recall_number || ''}`;\n  const link = r.source_url ? `<${r.source_url}|${label}>` : label;\n  return `• *${r.classification || ''}* ${String(r.category || '').toUpperCase()} · ${link}\\n   ${clip(r.product_description, 140)}\\n   Reason: ${clip(r.reason_for_recall, 140)} · ${r.status || ''} · reported ${r.report_date || ''}`;\n});\nconst slackText = `*${headline}*\\n${slackLines.join('\\n')}${more}\\n\\n<${ACTOR_URL}|FDA Recall Monitor by BaileyFolio>`;\n\nconst rows = shown.map(r => `<tr><td>${esc(r.classification)}</td><td>${esc(r.category)}</td><td><a href=\"${esc(r.source_url)}\">${esc(r.recall_number)}</a></td><td>${esc(r.recalling_firm)}</td><td>${esc(clip(r.product_description, 160))}</td><td>${esc(clip(r.reason_for_recall, 160))}</td><td>${esc(r.status)}</td><td>${esc(r.report_date)}</td></tr>`).join('');\nconst emailHtml = `<h2>${esc(headline)}</h2><table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px\"><tr><th>Class</th><th>Category</th><th>Recall #</th><th>Firm</th><th>Product</th><th>Reason</th><th>Status</th><th>Reported</th></tr>${rows}</table>${count > MAX_LINES ? `<p>…and ${count - MAX_LINES} more in the run dataset.</p>` : ''}<p style=\"color:#666\">Sent by your n8n workflow using the <a href=\"${ACTOR_URL}\">FDA Recall Monitor</a> by BaileyFolio.</p>`;\n\nreturn [{ json: { count, subject: headline, slackText, emailHtml, records } }];\n"
+      },
+      "id": "ba99e8f4-a6c7-586a-a0d8-272eb733bbb9",
+      "name": "Normalize Records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bce8a943-1989-5d49-b0a3-67b73231eae2",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "6fa654e2-321e-5058-bc8d-53baa663eda1",
+      "name": "Any New Results?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "253c7cf1-fde4-5f87-84ee-04ec67eb36aa",
+      "name": "No New Results (stop)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#alerts",
+          "mode": "name"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "3270fa97-299c-501d-a600-09bcfde1affb",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1060,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@example.com",
+        "toEmail": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.emailHtml }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "dba59d9c-41a6-53d8-9b6e-9659fa6f8fde",
+      "name": "Send Email Alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run FDA Recall Monitor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually (test)": {
+      "main": [
+        [
+          {
+            "node": "Run FDA Recall Monitor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run FDA Recall Monitor (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Records": {
+      "main": [
+        [
+          {
+            "node": "Any New Results?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any New Results?": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Results (stop)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

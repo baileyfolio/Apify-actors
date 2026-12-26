@@ -1,0 +1,319 @@
+{
+  "name": "USASpending Federal Recompete Tracker (BaileyFolio)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Setup (about 5 minutes)\n\n**1. Apify token.** In n8n go to *Credentials -> New -> Header Auth*.\n- Name: `Authorization`\n- Value: `Bearer <YOUR_APIFY_API_TOKEN>` (Apify Console -> Settings -> API & Integrations)\n\nOpen **Run USASpending Monitor (Apify)** and pick that credential under *Header Auth*. The token stays in n8n credentials and is never stored inside this workflow.\n\n**2. Edit the Actor input** in **Run USASpending Monitor (Apify)** -> *Body (JSON)*. Field names match the Actor's input schema exactly. See the middle note for what each filter does.\n\n**3. Notifications.** Open **Send Slack Alert**, connect your Slack credential and choose the channel. Open **Send Email Alert**, connect SMTP, and set *From* / *To*. Delete whichever alert node you don't need.\n\n**4. Test.** Click **Run Manually (test)** once. The first run returns every contract currently inside the recompete window because nothing has been seen yet; later daily runs return only contracts not reported before.\n\n**5. Activate** the workflow. It runs every day at 7:00 AM (workflow timezone: America/New_York; change it in *Workflow settings*).\n\nActor: [usaspending-contract-recompete-monitor](https://apify.com/baileyfolio/usaspending-contract-recompete-monitor) - Actor ID `4W5a69W5Qfh8jpCsy` - runs at 256 MB.",
+        "height": 500,
+        "width": 760,
+        "color": 5
+      },
+      "id": "41aba454-8c7f-57eb-a3d8-bb71b319c04b",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Actor input: filters & only-new dedupe\n\nEdit the JSON body in **Run USASpending Monitor (Apify)**:\n\n- `mode`: keep `\"recompetes\"` for contracts whose end date is coming up. Also accepts `\"awards\"` (new prime awards) and `\"subawards\"`.\n- `naicsCodes`: e.g. `[\"541511\"]`; prefixes work (`\"5415\"`)\n- `pscCodes`: PSC codes, exact or prefix\n- `awardingAgency`: e.g. `\"Department of Defense\"`\n- `recipientName`: incumbent contractor name, UEI or DUNS\n- `stateCode`: place of performance, e.g. `\"FL\"`\n- `keywords`: searched by USASpending.gov\n- `minAwardAmount` / `maxAwardAmount`: USD range\n- `expiringWithinDays`: recompete window, 1-730 (default 180)\n- `maxRecords`: 1-5000\n\n**Only-new alerts:** `onlyNew: true` (the Actor default) makes each run return only awards not returned before, tracked per mode in the Actor's state store. The alert lists the soonest expirations first.",
+        "height": 500,
+        "width": 560,
+        "color": 3
+      },
+      "id": "c010ba40-8f0a-5474-86b9-f7b287e49737",
+      "name": "Filters & Dedupe",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        760,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Notifications\n\nBoth alert nodes receive **one item** containing:\n- `count`: number of new records\n- `subject`: email subject line\n- `slackText`: Slack mrkdwn message (top 15 records)\n- `emailHtml`: HTML email with a table of the top 15 records\n- `records`: the full list of new records (use it for Google Sheets, Airtable, a database, etc.)\n\nIf nothing new was found, the workflow ends at **No New Results (stop)** and sends nothing, so you never get empty alerts.\n\nTip: to log every record to a sheet, add a *Split Out* node on `records` after the true branch of **Any New Results?**.",
+        "height": 500,
+        "width": 620,
+        "color": 4
+      },
+      "id": "f7855f70-3b26-5934-aba2-39617b1aa90a",
+      "name": "Notifications",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        -560
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "d370bb32-51c0-5b53-a914-b545c4d0006a",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "b118c07f-34ba-590e-af59-b5ee80b07ff6",
+      "name": "Run Manually (test)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/4W5a69W5Qfh8jpCsy/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            },
+            {
+              "name": "timeout",
+              "value": "300"
+            },
+            {
+              "name": "memory",
+              "value": "256"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"recompetes\",\n  \"naicsCodes\": [\n    \"541511\"\n  ],\n  \"pscCodes\": [],\n  \"keywords\": [],\n  \"expiringWithinDays\": 180,\n  \"maxRecords\": 100,\n  \"onlyNew\": true\n}",
+        "options": {
+          "timeout": 320000
+        }
+      },
+      "id": "821c3b71-f7d8-53a1-b2e2-55f9d67bc775",
+      "name": "Run USASpending Monitor (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Turns the Actor's dataset items into ONE digest item for Slack and email.\n// Handles both response shapes: one item per record, or a single item holding an array.\nconst MAX_LINES = 15;\nconst ACTOR_URL = 'https://apify.com/baileyfolio/usaspending-contract-recompete-monitor';\n\nlet records = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  if (Array.isArray(j)) records.push(...j);\n  else if (Array.isArray(j.data)) records.push(...j.data);\n  else if (j && typeof j === 'object' && (j.awardId || j.generatedInternalId)) records.push(j);\n}\n// Optional extra filter: only alert on contracts worth at least this much (0 = no minimum).\nconst MIN_AMOUNT = 0;\nif (MIN_AMOUNT > 0) records = records.filter(r => Number(r.awardAmount || 0) >= MIN_AMOUNT);\n// Soonest expiration first.\nrecords.sort((a, b) => (a.daysUntilExpiration ?? 1e9) - (b.daysUntilExpiration ?? 1e9));\n\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst usd = (n) => (n == null || n === '' ? 'n/a' : '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }));\nconst count = records.length;\nconst shown = records.slice(0, MAX_LINES);\nconst more = count > MAX_LINES ? `\\n…and ${count - MAX_LINES} more in the run dataset.` : '';\n\nconst slackLines = shown.map(r => {\n  const label = `${r.recipientName || 'Unknown recipient'} · ${r.awardId || ''}`;\n  const link = r.usaspendingUrl ? `<${r.usaspendingUrl}|${label}>` : label;\n  const exp = r.daysUntilExpiration != null ? `in ${r.daysUntilExpiration}d` : '';\n  return `• ${link}\\n   ${usd(r.awardAmount)} · ${r.awardingSubAgency || r.awardingAgency || ''} · NAICS ${r.naicsCode || 'n/a'} · ends ${r.endDate || 'n/a'} ${exp}`.trimEnd();\n});\nconst slackText = `*${count} federal contract${count === 1 ? '' : 's'} newly flagged for recompete*\\n${slackLines.join('\\n')}${more}\\n\\n<${ACTOR_URL}|USASpending Recompete Monitor by BaileyFolio>`;\n\nconst rows = shown.map(r => `<tr><td><a href=\"${esc(r.usaspendingUrl)}\">${esc(r.awardId)}</a></td><td>${esc(r.recipientName)}</td><td align=\"right\">${esc(usd(r.awardAmount))}</td><td>${esc(r.awardingSubAgency || r.awardingAgency)}</td><td>${esc(r.naicsCode)}</td><td>${esc(r.endDate)}</td><td align=\"right\">${esc(r.daysUntilExpiration ?? '')}</td></tr>`).join('');\nconst emailHtml = `<h2>${count} federal contract${count === 1 ? '' : 's'} newly flagged for recompete</h2><table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px\"><tr><th>Award ID</th><th>Recipient</th><th>Amount</th><th>Agency</th><th>NAICS</th><th>End date</th><th>Days left</th></tr>${rows}</table>${count > MAX_LINES ? `<p>…and ${count - MAX_LINES} more in the run dataset.</p>` : ''}<p style=\"color:#666\">Sent by your n8n workflow using the <a href=\"${ACTOR_URL}\">USASpending.gov Recompete, Awards &amp; Subawards Monitor</a> by BaileyFolio.</p>`;\n\nreturn [{ json: { count, subject: `${count} federal contract${count === 1 ? '' : 's'} newly flagged for recompete`, slackText, emailHtml, records } }];\n"
+      },
+      "id": "b708cdd3-2e03-5173-97ab-068b78525935",
+      "name": "Normalize Records",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cef1799e-461e-5ec1-8c52-e12dcff29200",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "a2582300-a0d3-5f05-9857-2fe64a83af91",
+      "name": "Any New Results?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "dcd5b8d6-62bd-5267-b504-a8fb8fb7b52d",
+      "name": "No New Results (stop)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#alerts",
+          "mode": "name"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "id": "d32dacea-3a4a-5845-bf31-b086850713db",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1060,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "alerts@example.com",
+        "toEmail": "you@example.com",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.emailHtml }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "32315c5f-c9a2-56d7-932e-66b32f8c14ee",
+      "name": "Send Email Alert",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1060,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run USASpending Monitor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Manually (test)": {
+      "main": [
+        [
+          {
+            "node": "Run USASpending Monitor (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run USASpending Monitor (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Records": {
+      "main": [
+        [
+          {
+            "node": "Any New Results?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any New Results?": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Email Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Results (stop)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/New_York",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
